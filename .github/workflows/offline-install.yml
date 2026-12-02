@@ -28,6 +28,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Build both compilers offline
+        env:
+          CARGO_BUILD_TARGET: aarch64-unknown-linux-gnu
         run: sh tools/install-truss.sh "$RUNNER_TEMP/truss"
       - name: Check the installed tools and target
         run: |
